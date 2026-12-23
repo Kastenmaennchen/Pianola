@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pianola</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Pianola</h1>
+  <details class="themes">
+    <summary>Colours</summary>
+    <div id="themes" role="group" aria-label="Colour theme"></div>
+  </details>
+  <div class="midi" id="midi" data-state="idle">
+    <span id="midiText" role="status">Looking for your keyboard</span>
+    <select id="port" aria-label="MIDI keyboard" hidden></select>
+    <button type="button" id="connect" hidden>Connect keyboard</button>
+  </div>
+</header>
+<main>
+  <div class="record">
+    <div class="sleeve">
+      <canvas id="cover" aria-hidden="true"></canvas>
+      <h2 id="styleName" role="status"></h2>
+    </div>
+    <div class="settings">
+      <label>Instrument <select id="inst"></select></label>
+      <label>Key <select id="key"></select></label>
+      <label>Tempo <input id="tempo" type="range" min="50" max="190" step="1"> <output id="tempoOut" for="tempo"></output></label>
+      <label><input type="checkbox" id="click"> Metronome while recording</label>
+      <label><input type="checkbox" id="monitor" checked> Hear my keyboard here</label>
+    </div>
+  </div>
+  <section class="side" aria-label="Song">
+    <div class="actions">
+      <button type="button" id="record" class="main">Record melody</button>
+      <button type="button" id="play" disabled>Play song</button>
+      <button type="button" id="again" disabled>New arrangement</button>
+      <span id="clock"></span>
+      <button type="button" id="saveAudio" class="text" disabled>Save audio</button>
+      <button type="button" id="saveMidi" class="text" disabled>Save MIDI</button>
+    </div>
+    <div class="stage">
+      <div class="note" id="note" role="status"></div>
+      <div class="sections" id="sections" hidden></div>
+      <div class="strip"><canvas id="roll" role="img" aria-label="All notes of the song. Click to jump."></canvas></div>
+    </div>
+    <div class="mixer" id="mixer" hidden></div>
+  </section>
+</main>
+<nav aria-label="Styles"><div id="styles" role="group"></div></nav>
+<footer><div class="keys" id="keys" aria-hidden="true"></div></footer>
+<script src="look.js"></script><script src="covers.js"></script>
+<script src="styles.js"></script><script src="composer.js"></script><script src="sound.js"></script><script src="app.js"></script>
+</body>
+</html>
